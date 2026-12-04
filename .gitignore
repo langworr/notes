@@ -1,0 +1,15 @@
+# Dipendenze e build
+node_modules/
+dist/
+build/
+.vite/
+
+# Variabili d'ambiente e file locali
+.env
+.env.*
+!.env.example
+
+# File temporanei e Windows
+.DS_Store
+Thumbs.db
+*.log
