@@ -1,0 +1,12 @@
+{
+  "allowedEmbedTypes": [
+    "desmos",
+    "geogebra"
+  ],
+  "allowedDomains": [
+    "desmos.com",
+    "www.desmos.com",
+    "geogebra.org",
+    "www.geogebra.org"
+  ]
+}

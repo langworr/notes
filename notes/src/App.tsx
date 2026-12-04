@@ -1,4 +1,5 @@
 import {
+	Box,
 	DefaultFillStyle,
 	DefaultToolbar,
 	DefaultToolbarContent,
@@ -7,7 +8,9 @@ import {
 	type TLUiOverrides,
 } from 'tldraw'
 import 'tldraw/tldraw.css'
+import { A4_300_DPI, A4Background } from './A4Background'
 import { CustomMainMenu } from './CustomMainMenu'
+import { CustomEmbedShapeUtil, isAllowedEmbedUrl } from './embedWhitelist'
 import {
 	MATH_ICON,
 	mathOverrides,
@@ -23,7 +26,7 @@ import {
 	penTools,
 } from './PenTool'
 
-const shapeUtils = [...penShapeUtils, ...mathShapeUtils]
+const shapeUtils = [...penShapeUtils, ...mathShapeUtils, CustomEmbedShapeUtil]
 const tools = [...penTools, ...mathTools]
 const overlayUtils = [...penOverlayUtils]
 
@@ -37,6 +40,7 @@ const overrides: TLUiOverrides = {
 }
 
 const components: TLComponents = {
+	Background: A4Background,
 	MainMenu: CustomMainMenu,
 	Toolbar: function Toolbar(props) {
 		return (
@@ -67,6 +71,26 @@ export default function App() {
 				assetUrls={assetUrls}
 				onMount={(editor) => {
 					editor.setStyleForNextShapes(DefaultFillStyle, 'solid')
+					editor.zoomToBounds(
+						new Box(A4_300_DPI.x, A4_300_DPI.y, A4_300_DPI.w, A4_300_DPI.h),
+						{ animation: { duration: 0 } }
+					)
+
+					const cleanup = editor.sideEffects.registerBeforeCreateHandler('shape', (shape) => {
+						if (shape.type === 'embed' && 'url' in shape.props) {
+							const url = String(shape.props.url ?? '')
+							if (!isAllowedEmbedUrl(url)) {
+								editor.toasts.addToast({
+									title: 'Pagina non consentita',
+									description: 'Questo dominio non è nella whitelist.',
+								})
+								return false
+							}
+						}
+						return shape
+					})
+
+					return () => cleanup()
 				}}
 			/>
 		</div>
