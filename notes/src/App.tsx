@@ -1,11 +1,15 @@
-import { Tldraw } from 'tldraw'
+import { Tldraw, TLComponents } from 'tldraw'
+import 'tldraw/tldraw.css'
+import { CustomMainMenu } from './CustomMainMenu'
 
-function App() {
-	return (
-		<div style={{ position: 'fixed', inset: 0 }}>
-			<Tldraw />
-		</div>
-	)
+const components: TLComponents = {
+        MainMenu: CustomMainMenu,
 }
 
-export default App
+export default function App() {
+        return (
+                <div style={{ position: 'fixed', inset: 0 }}>
+                        <Tldraw components={components} />
+                </div>
+        )
+}

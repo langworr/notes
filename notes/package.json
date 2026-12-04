@@ -9,6 +9,7 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
+		"@tldraw/mermaid": "^5.7.0",
 		"react": "^19.2.1",
 		"react-dom": "^19.2.1",
 		"tldraw": "^5.7.0"
